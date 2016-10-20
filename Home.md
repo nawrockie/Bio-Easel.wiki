@@ -7,9 +7,7 @@ Bio-Easel depends on Easel, also at github. To clone a Bio-Easel repository for 
    $ cd Bio-Easel
    $ mkdir src
    $ (cd src; git clone https://github.com/EddyRivasLab/easel.git easel)
-   $ (cd src/easel; rm -rf .git)
 ```
-The last command will remove git control of src/easel/. 
 
 and to build:
 
@@ -18,6 +16,16 @@ and to build:
    $ make
    $ make test      # optional: run tests
 ```
+
+
+You're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches. For information about our git workflow, read on.
+
+To switch to develop branches:
+```bash
+   $ cd Bio-Easel
+   $ git checkout develop
+   $ cd src/easel
+```   
 
 # **git workflow**
 
@@ -95,7 +103,7 @@ Easel. Suppose Bio-Easel currently at 0.03, and Easel is currently at
 depend on any new features in Easel, so we can use the last stable Easel release as it is (this will be the head of the master Easel git repo, which is what you should be using unless you made changes in src/easel/). To proceed we first go over to Easel and just make a tag: 
 
 ```bash
-   $ cd easel
+   $ cd src/easel
    $ git checkout master
    $ git tag -a Bio-Easel-0.1
    $ git push origin Bio-Easel-0.1
@@ -186,6 +194,14 @@ finishing procedure is just like a release:
     $ git branch -d 0.04
 ```
 
+And make a tag in Easel:
+
+```bash
+   $ cd src/easel
+   $ git checkout master
+   $ git tag -a Bio-Easel-0.1
+   $ git push origin Bio-Easel-0.1
+```
 
 ________________________________________________________________
 ________________________________________________________________

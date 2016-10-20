@@ -197,7 +197,7 @@ finishing procedure is just like a release:
     $ git checkout develop              
     $ git merge --no-ff hotfix-0.04
     $ git push
-    $ git branch -d 0.04
+    $ git branch -d hotfix-0.04
 ```
 
 And make a tag in Easel:

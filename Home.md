@@ -25,6 +25,7 @@ To switch to develop branches:
    $ cd Bio-Easel
    $ git checkout develop
    $ cd src/easel
+   $ git checkout develop
 ```   
 
 # **git workflow**

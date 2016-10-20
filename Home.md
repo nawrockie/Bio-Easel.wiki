@@ -153,7 +153,7 @@ then go over and make the Bio-Easel release as explained above in the example th
 When the release is ready we need to merge the Easel release branch:
  
 ```bash 
-   $ cd Bio-Easel/src/hmmer
+   $ cd Bio-Easel/src
    $ git checkout master
    $ git merge --no-ff release-0.44
    $ git tag -a 0.44

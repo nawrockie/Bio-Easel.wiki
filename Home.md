@@ -91,111 +91,87 @@ that commit with the version number; then you also merge back to
 
 For example, here's the git flow for a Bio-Easel release, depending on
 Easel. Suppose Bio-Easel currently at 0.03, and Easel is currently at
-0.43. Suppose we decide this release will be Bio-Easel 0.1, and it depends on some new features in Easel so we need to make a new Easel 0.44 release
-
-Alternatively, what if we haven't made changes in Easel. In this case, we can use the last stable Easel release as it is (this will be the head of the master Easel git repo, which is what you should be using unless you made changes in src/easel/). 
-Suppose we decide this release will be Infernal 1.2, and it depends on some new features in HMMER so we need to make a new HMMER 3.2.2 release, but we can use the last stable Easel release as it is. Then first we go over to Easel and just make a tag: 
+0.43. Suppose we decide this release will be Bio-Easel 0.1, and it does not
+depend on any new features in Easel, so we can use the last stable Easel release as it is (this will be the head of the master Easel git repo, which is what you should be using unless you made changes in src/easel/). To proceed we first go over to Easel and just make a tag: 
 
 ```bash
    $ cd easel
    $ git checkout master
-   $ git tag -a infernal-1.2
-   $ git push origin infernal-1.2
+   $ git tag -a Bio-Easel-0.1
+   $ git push origin Bio-Easel-0.1
+```
 
+then go over and make a new release from Bio-Easel's `develop` branch:
 
-To make a release, you're going to make a *release branch* of the
-code. You assign appropriate version numbers to each, test and
-stabilize. When everything is ready, you merge to `master` and tag
-that commit with the version number; then you also merge back to
-`develop`, and delete the release branch.
-
-```bash
+```bash 
    $ cd Bio-Easel
-   $ git checkout master
-   $ git tag -a infernal-1.2
-   $ git push origin infernal-1.2
-```
-then we go over to make a new release from HMMER3's `h3-develop` branch:
-
-```bash
-   $ cd hmmer
-   $ git checkout h3-develop # only necessary if you're not already on h3-develop
-   $ git checkout -b release-3.2.2 h3-develop
-     # change version numbers to 3.2.2; also dates, copyrights
-   $ git commit -a -m "Version number bumped to 3.2.2"
-     # do and commit any other work needed to test/stabilize H3 release
-
-```
-then go over and make a new release from Infernal's `develop` branch:
-
-```bash 
-   $ cd infernal
    $ git checkout develop # only necessary if you're not already on develop
-   $ git checkout -b release-1.2 develop
-     # change version numbers to 1.2; also dates, copyrights
-   $ git commit -a -m "Version number bumped to 1.2"
-     # do and commit any other work needed to test/stabilize Infernal release.
-     # See release-notes/00CHECKLIST for instructions. 
+   $ git checkout -b release-0.1 develop
+     # change version numbers to 0.1; also dates, copyrights
+     # list of files with versions and dates and copyrights is in Bio-Easel/dev-README
+   $ git commit -a -m "Version number bumped to 0.1"
+     # do and commit any other work needed to test/stabilize Bio-Easel release.
 ```
- 
-Now proceed with the rest of the release process for Infernal (see release-notes/00CHECKLIST).
-We do this before merging the HMMER release branch updates we just made (version number etc.)
-back to `h3-master` and `h3-develop`, in case
-there's some change we need to make in the HMMER release branch based
-on what we find during the testing described in the 00CHECKLIST. 
-
-When you're finished with the 00CHECKLIST, we then merge the release branches as follows:
+When you're finished merge the Bio-Easel release branch as follows:
 
 ```bash 
-   $ cd hmmer
-   $ git checkout h3-master
-   $ git merge --no-ff release-3.2.2
-   $ git tag -a 3.2.2
-   $ git push origin 3.2.2
-   $ git tag -a infernal-1.2    # This records that Infernal 1.2 release depends on HMMER 3.2.2
-   $ git push origin infernal-1.2
-   $ git push
-     # Now merge release branch back to h3-develop...
-   $ git checkout h3-develop
-   $ git merge --no-ff release-3.2.2
-   $ git push
-   $ git branch -d release-3.2.2
-   $ git push origin --delete release-3.2.2
-```
-
-and finally, we do the same pattern on Infernal itself:
-
-```bash 
-   $ cd ..
    $ git checkout master
-   $ git merge --no-ff release-1.2
-   $ git tag -a 1.2
-   $ git push origin 1.2
+   $ git merge --no-ff release-0.1
+   $ git tag -a 0.1
+   $ git push origin 0.1
       # Now merge release branch back to develop...
    $ git checkout develop
-   $ git merge --no-ff release-1.2 
+   $ git merge --no-ff release-0.1
    $ git push
-   $ git branch -d release-1.2
-   $ git push origin --delete release-1.2
+   $ git branch -d release-0.1
+   $ git push origin --delete release-0.1
 ```
 
-Dependencies always have a tag for their own release (Easel 0.2.4), and may have additional tags for packages that depend on them (HMMER 3.2.2 bundles Easel 0.2.4? Then there's a hmmer-3.2.2 tag pointing to that Easel commit object).
+Alternatively, what if our new release depends on some new features in Easel. In this case, we need to make a new Easel 0.44 release. You'll want to check with Easel developers before doing this though. In particular you want to ask them if all code in the 'develop' branch is ready to be released. If all Easel developers respond that it's okay to proceed with the release:
+
+```bash
+   $ cd Bio-Easel/src/easel
+   $ git checkout develop # only necessary if you're not already on develop
+   $ git checkout -b release-0.44 develop
+     # change version numbers to 0.44; also dates, copyrights
+   $ git commit -a -m "Version number bumped to 0.44"
+     # do and commit any other work needed to test/stabilize easel release
+```
+then go over and make the Bio-Easel release as explained above in the example that bundled stable Easel 0.43. 
+
+When the release is ready we need to merge the Easel release branch:
+ 
+```bash 
+   $ cd Bio-Easel/src/hmmer
+   $ git checkout master
+   $ git merge --no-ff release-0.44
+   $ git tag -a 0.44
+   $ git push origin 0.44
+   $ git tag -a Bio-Easel-0.1    # This records that Bio-Easel-0.1 depends on Easel 0.44
+   $ git push origin Bio-Easel-0.1
+   $ git push
+```
+
+and finally, we do the same pattern on Bio-Easel itself (see above 'When you're finished merge the Bio-Easel release branch as follows')
+
+Dependencies always have a tag for their own release (Easel 0.43), and may have additional tags for packages that depend on them (Bio-Easel 0.1 bundles Easel 0.43? Then there's a Bio-Easel-0.1 tag pointing to that Easel commit object).
 ________________________________________________________________
 ## **Fixing bugs: "hotfix" branches**
 
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
 hotfix release is named accordingly: for example, if we screwed up
-Infernal 1.2, `hotfix-1.2.1` is the updated 1.2.1 release.
+Bio-Easel 0.03, `hotfix-0.04` is the updated 0.04 release.
 
 A hotfix branch comes off `master`, but otherwise is much like a
 release branch.
 
 ```bash 
-   $ cd infernal
-   $ git checkout -b hotfix-1.2.1 master                 
-     # bump version number to 1.2.1; also dates, copyrights
-   $ git commit -a -m "Version number bumped to 1.2.1"
+   $ cd Bio-Easel
+   $ git checkout -b hotfix-0.04 master                 
+     # bump version number to 0.04; also dates, copyrights
+     # list of files with versions and dates and copyrights is in Bio-Easel/dev-README
+   $ git commit -a -m "Version number bumped to 0.04"
 ```
 
 Now you fix the bug(s), in one or more commits. When you're done, the
@@ -203,11 +179,11 @@ finishing procedure is just like a release:
 
 ```bash 
     $ git checkout master              
-    $ git merge --no-ff hotfix-1.2.1
-    $ git tag -a 1.2.1
+    $ git merge --no-ff hotfix-0.04
+    $ git tag -a 0.04
     $ git checkout develop              
-    $ git merge --no-ff hotfix-1.2.1
-    $ git branch -d hotfix-1.2.1
+    $ git merge --no-ff 0.04
+    $ git branch -d 0.04
 ```
 
 
@@ -215,7 +191,7 @@ ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
 
-There are two long-lived Infernal branches: `origin/master`, and `origin/develop`. All other branches
+There are two long-lived Bio-Easel branches: `origin/master`, and `origin/develop`. All other branches
 have limited lifetimes.
 
 `master` is stable.  Every commit object on `master` is a tagged
@@ -223,8 +199,8 @@ release, and vice versa.
 
 `develop` is for ongoing development destined to be in the next
 release. `develop` should be in a _close-to-release_ state. Another
-package (e.g. Infernal) may need to create a release of a downstream
-dependency (e.g. HMMER or Easel) at short notice. Therefore, commit objects on
+package (e.g. Bio-Easel) may need to create a release of a downstream
+dependency (e.g. Easel) at short notice. Therefore, commit objects on
 `develop` are either small features in a single commit, or a merge of
 a finished feature branch.
 

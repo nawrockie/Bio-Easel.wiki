@@ -205,8 +205,8 @@ And make a tag in Easel:
 ```bash
    $ cd src/easel
    $ git checkout master
-   $ git tag -a Bio-Easel-0.1
-   $ git push origin Bio-Easel-0.1
+   $ git tag -a Bio-Easel-0.04
+   $ git push origin Bio-Easel-0.04
 ```
 
 ________________________________________________________________

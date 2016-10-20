@@ -18,7 +18,7 @@ and to build:
 ```
 
 
-You're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches. For information about our git workflow, read on.
+You're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches.
 
 To switch to develop branches:
 ```bash
@@ -27,6 +27,8 @@ To switch to develop branches:
    $ cd src/easel
    $ git checkout develop
 ```   
+
+For information about our git workflow, read on.
 
 # **git workflow**
 

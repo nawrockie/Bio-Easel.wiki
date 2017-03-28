@@ -127,12 +127,12 @@ When you're finished merge the Bio-Easel release branch as follows:
 
 ```bash 
    $ git checkout master
-   $ git merge --no-ff release-0.1
-   $ git tag -a 0.1
+   $ git merge --no-ff -m "Merges release-0.1 branch into master" release-0.1
+   $ git tag -a -m "Tags 0.1 release" 0.1
    $ git push origin 0.1
       # Now merge release branch back to develop...
    $ git checkout develop
-   $ git merge --no-ff release-0.1
+   $ git merge --no-ff -m "Merges release-0.1 branch into develop" release-0.1
    $ git push
    $ git branch -d release-0.1
    $ git push origin --delete release-0.1
@@ -153,12 +153,12 @@ then go over and make the Bio-Easel release as explained above in the example th
 When the release is ready we need to merge the Easel release branch:
  
 ```bash 
-   $ cd Bio-Easel/src
+   $ cd Bio-Easel/src/easel
    $ git checkout master
-   $ git merge --no-ff release-0.44
-   $ git tag -a 0.44
+   $ git merge --no-ff -m "Merges release-0.44 branch into master" release-0.44
+   $ git tag -a -m "Tags Easel 0.44 release"
    $ git push origin 0.44
-   $ git tag -a Bio-Easel-0.1    # This records that Bio-Easel-0.1 depends on Easel 0.44
+   $ git tag -a -m "Tags Easel 0.44 for Bio-Easel-0.1 release" Bio-Easel-0.1    # This records that Bio-Easel-0.1 depends on Easel 0.44
    $ git push origin Bio-Easel-0.1
    $ git push
 ```
@@ -192,7 +192,7 @@ finishing procedure is just like a release:
     $ git checkout master              
     $ git merge --no-ff hotfix-0.04
     $ git push
-    $ git tag -a 0.04
+    $ git tag -a -m "Tags 0.04 release" 0.04
     $ git push 0.04
     $ git checkout develop              
     $ git merge --no-ff hotfix-0.04
@@ -205,7 +205,7 @@ And make a tag in Easel:
 ```bash
    $ cd src/easel
    $ git checkout master
-   $ git tag -a Bio-Easel-0.04
+   $ git tag -a -m "Tags Easel-0.43 for Bio-Easel-0.04 release" Bio-Easel-0.04
    $ git push origin Bio-Easel-0.04
 ```
 

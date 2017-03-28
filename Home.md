@@ -108,7 +108,7 @@ depend on any new features in Easel, so we can use the last stable Easel release
 ```bash
    $ cd src/easel
    $ git checkout master
-   $ git tag -a Bio-Easel-0.1
+   $ git tag -a -m "Tags Easel 0.43 for Bio-Easel-0.1 release" Bio-Easel-0.1
    $ git push origin Bio-Easel-0.1
 ```
 

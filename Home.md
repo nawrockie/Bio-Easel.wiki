@@ -193,7 +193,7 @@ finishing procedure is just like a release:
     $ git merge --no-ff hotfix-0.04
     $ git push
     $ git tag -a -m "Tags 0.04 release" 0.04
-    $ git push 0.04
+    $ git push origin 0.04
     $ git checkout develop              
     $ git merge --no-ff hotfix-0.04
     $ git push

@@ -195,7 +195,7 @@ finishing procedure is just like a release:
     $ git tag -a -m "Tags 0.04 release" 0.04
     $ git push origin 0.04
     $ git checkout develop              
-    $ git merge --no-ff hotfix-0.04
+    $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
     $ git push
     $ git branch -d hotfix-0.04
 ```

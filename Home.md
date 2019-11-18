@@ -1,4 +1,26 @@
-# **initial checkout**
+* [Installation instructions for users](#install-user)
+* [Initial checkout instructions for developers](#install-dev)
+* [git workflow](#git-workflow)
+  * [Normal development](#git-normal)
+    * [Small features: single commits can be made to `develop`](#git-small)
+    * [Big features: keeping up to date with `develop`](#git-big)
+  * [Making a release](#git-release)
+    * [Release process *without* new features in dependencies](#git-release-nodependencies)
+    * [Release process *with* new features in dependencies](#git-release-yesdependencies)
+  * [Fixing bugs: "hotfix" branches](#git-hotfix)
+  * [Summary of main principles](#git-summary)
+---
+
+# **Installation instructions for users** <a name="install-user"> </a>
+
+The Bio-Easel [README](https://github.com/nawrockie/Bio-Easel/blob/master/README)
+includes information on how to install Bio-Easel for users (non-developers).
+
+# **Initial checkout instructions for developers** <a name="install-dev"> </a>
+
+The instructions below are relevant only to developers who wish to
+develop Bio-Easel or modify it in some way. For users interested only in
+using Bio-Easel, see the [Installation instructions for users](#install-user) above.
 
 Bio-Easel depends on Easel, also at github. To clone a Bio-Easel repository for the first time, and get it set up:
 
@@ -17,7 +39,6 @@ and to build:
    $ make test      # optional: run tests
 ```
 
-
 You're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches.
 
 To switch to develop branches:
@@ -30,7 +51,7 @@ To switch to develop branches:
 
 For information about our git workflow, read on.
 
-# **git workflow**
+# **git workflow**  <a name="git-workflow"> </a>
 
 Bio-Easel uses the popular git workflow that's often just called
 "git flow". Go read the [2010 blog post by Vincent
@@ -67,7 +88,7 @@ gets created), and delete your feature branch:
    $ git push origin develop                  
 ```
 
-### Small features: single commits can be made to `develop`
+### <a name="git-small"> </a> Small features: single commits can be made to `develop`
 
 Alternatively, if you're sure your change is going to be a single
 commit, you can work directly on the `develop` branch.
@@ -79,7 +100,7 @@ commit, you can work directly on the `develop` branch.
    $ git push origin develop               
 ```
 
-### Big features: keeping up to date with `develop`
+### <a name="git-big"> </a> Big features: keeping up to date with `develop`
 
 If your work on a feature is taking a long time (days, weeks...), and
 if the `develop` trunk is accumulating changes you want, you might
@@ -87,11 +108,11 @@ want to periodically merge them in:
 
 ```bash 
    $ git checkout myfeature
-   $ git merge --no-ff develop           
+   $ git merge --no-ff -m "Merges develop branch into myfeature branch" develop  
 ```
 
 ________________________________________________________________
-## **Making a release**
+## <a name="git-release"> </a> **Making a release**
 
 To make a release, you're going to make a *release branch* of the
 code, and of the Easel repo if you made changes there as well.
@@ -99,6 +120,8 @@ You assign appropriate version numbers to each, test and
 stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
+
+### <a name="git-release-nodependencies"> **Release process *without* new features in Easel** </a>
 
 For example, here's the git flow for a Bio-Easel release, depending on
 Easel. Suppose Bio-Easel currently at 0.03, and Easel is currently at
@@ -138,6 +161,8 @@ When you're finished merge the Bio-Easel release branch as follows:
    $ git push origin --delete release-0.1
 ```
 
+### <a name="git-release-yesdependencies"> </a> **Release process *with* new features in Easel**
+
 Alternatively, what if our new release depends on some new features in Easel. In this case, we need to make a new Easel 0.44 release. You'll want to check with Easel developers before doing this though. In particular you want to ask them if all code in the 'develop' branch is ready to be released. If all Easel developers respond that it's okay to proceed with the release:
 
 ```bash
@@ -167,7 +192,7 @@ and finally, we do the same pattern on Bio-Easel itself (see above 'When you're 
 
 Dependencies always have a tag for their own release (Easel 0.43), and may have additional tags for packages that depend on them (Bio-Easel 0.1 bundles Easel 0.43? Then there's a Bio-Easel-0.1 tag pointing to that Easel commit object).
 ________________________________________________________________
-## **Fixing bugs: "hotfix" branches**
+## <a name="git-hotfix"> **Fixing bugs: "hotfix" branches** </a> 
 
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
@@ -211,7 +236,7 @@ And make a tag in Easel:
 
 ________________________________________________________________
 ________________________________________________________________
-## **Summary of main principles**
+## <a name="git-summary"> **Summary of main principles** </a>
 
 There are two long-lived Bio-Easel branches: `origin/master`, and `origin/develop`. All other branches
 have limited lifetimes.

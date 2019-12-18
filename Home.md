@@ -63,7 +63,7 @@ In what follows, first we'll give concise-ish examples of the flow for normal
 development, making a release, and making a "hotfix". A summary of the
 principles and rationale follows the examples. 
 
-## **Normal development**
+## **Normal development**<a name="git-normal"> </a>
 
 Generally, for any changes you make to our code, you will make on a
 *feature* branch, off of `develop`. So first you create your branch:

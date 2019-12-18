@@ -152,7 +152,7 @@ When you're finished merge the Bio-Easel release branch as follows:
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.1 branch into master" release-0.1
    $ git tag -a -m "Tags 0.1 release" Bio-Easel-0.1
-   $ git push origin 0.1
+   $ git push origin Bio-Easel-0.1
       # Now merge release branch back to develop...
    $ git checkout develop
    $ git merge --no-ff -m "Merges release-0.1 branch into develop" release-0.1
@@ -182,7 +182,7 @@ When the release is ready we need to merge the Easel release branch:
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.44 branch into master" release-0.44
    $ git tag -a -m "Tags Easel 0.44 release" easel-0.44
-   $ git push origin 0.44
+   $ git push origin easel-0.44
    $ git tag -a -m "Tags Easel 0.44 for Bio-Easel-0.1 release" Bio-Easel-0.1    # This records that Bio-Easel-0.1 depends on Easel 0.44
    $ git push origin Bio-Easel-0.1
    $ git push
@@ -218,7 +218,7 @@ finishing procedure is just like a release:
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
     $ git push
     $ git tag -a -m "Tags 0.04 release" Bio-Easel-0.04
-    $ git push origin 0.04
+    $ git push origin Bio-Easel-0.04
     $ git checkout develop              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into develop" hotfix-0.04
     $ git push

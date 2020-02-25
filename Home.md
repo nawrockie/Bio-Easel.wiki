@@ -39,7 +39,15 @@ and to build:
    $ make test      # optional: run tests
 ```
 
-You're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches.
+If this fails, it may be because you do not have the Inline perl
+module installed. To install Inline:
+
+```bash
+   $ cpan install Inline
+   $ cpan install Inline::C
+```
+
+Now you're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches.
 
 To switch to develop branches:
 ```bash
